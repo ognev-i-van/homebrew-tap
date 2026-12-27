@@ -1,8 +1,8 @@
 class Maccofe < Formula
   desc "Menu bar app that keeps a MacBook running with the lid closed"
   homepage "https://github.com/ognev-i-van/maccofe"
-  url "https://github.com/ognev-i-van/maccofe/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "1328474d0371b18fd0850bf0441420b810ab1e686e22eab273631e87e1880e73"
+  url "https://github.com/ognev-i-van/maccofe/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "1a99ec6be6cbdc609112cc1d86d5013ea632a94c8148dbede40d3f692c525240"
   license "MIT"
 
   depends_on "rust" => :build
@@ -22,9 +22,10 @@ class Maccofe < Formula
 
   def caveats
     <<~EOS
-      Before the first use, allow MacCofe to switch the system sleep flag:
+      MacCofe needs a permission to switch the system sleep flag. The app asks for it on
+      the first click on the cup. To give it from the terminal instead:
         maccofe setup
-      It asks for an administrator password and adds /etc/sudoers.d/maccofe. The rule
+      Both add /etc/sudoers.d/maccofe after you confirm it as an administrator. The rule
       lets any program running under your user run "pmset -a disablesleep 0" and "1"
       without a password, and nothing else.
 
